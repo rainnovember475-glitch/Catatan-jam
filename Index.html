@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Catatan Jam — AI Business Center</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#26364c;--text:#eef4ff;--muted:#9aabc2;--green:#35c58b;--blue:#76a9ff;--gold:#f2c66d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111e31,#0b1220 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 44px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:#203653;display:grid;place-items:center;font-size:24px}
+h1{font-size:18px;letter-spacing:.08em;margin:0}header small,.muted{color:var(--muted)}header small{font-size:11px;letter-spacing:.12em}
+.pill{font-size:11px;padding:6px 9px;border:1px solid #28694f;color:#83e0b8;border-radius:99px}
+h2{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:rgba(18,29,46,.94);border:1px solid var(--line);border-radius:17px;padding:15px}
+.metric .ico{font-size:19px}.metric strong{display:block;font-size:25px;margin:8px 0 2px}.metric span:last-child{font-size:12px;color:var(--muted)}
+section{margin-top:23px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.section-title h3{font-size:15px;margin:0}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.task-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--panel2);font-size:18px}
+.task-info{flex:1}.task-info b{display:block;font-size:13px}.task-info small{color:var(--muted);font-size:11px}
+.status{font-size:10px;color:#83e0b8;border:1px solid #28694f;border-radius:99px;padding:5px 8px}
+.menu button{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:14px;border-radius:14px;font:inherit;display:flex;align-items:center;gap:10px;cursor:pointer}
+.menu button:active{background:var(--panel2)}.menu span{font-size:18px}.menu b{font-size:13px}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:18px}
+.panel{display:none}.panel.active{display:block}
+.back{background:transparent;color:var(--blue);border:0;padding:0 0 12px;font-size:13px}
+input,textarea{width:100%;margin-top:7px;background:#0d1726;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+button.primary{background:#24476d;color:white;border:0;border-radius:10px;padding:10px 13px;margin-top:10px;font-weight:600}
+.item{padding:11px 0;border-top:1px solid var(--line);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:10px;margin-top:30px}
+@media(min-width:600px){main{padding:28px 24px}.grid.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="logo">🤖</div><div><h1>CATATAN JAM</h1><small>AI BUSINESS CENTER</small></div></div><span class="pill">PUSAT KENDALI</span></header>
+<div id="home" class="panel active">
+<h2>Halo, Owner 👋</h2><p class="sub">Ringkasan bisnis lo ada di satu tempat.</p>
+<div class="grid">
+<div class="card metric"><span class="ico">🤖</span><strong>3</strong><span>Tugas terjadwal dibuat</span></div>
+<div class="card metric"><span class="ico">💰</span><strong id="commissionView">Rp0</strong><span>Komisi yang lo catat</span></div>
+<div class="card metric"><span class="ico">📦</span><strong id="productCount">0</strong><span>Produk dicatat</span></div>
+<div class="card metric"><span class="ico">🎬</span><strong id="videoCount">0</strong><span>Konten dicatat</span></div>
+</div>
+<section><div class="section-title"><h3>Status tim otomatis</h3><span class="muted" style="font-size:11px">Status jadwal, bukan bukti sudah berjalan</span></div>
+<div class="card">
+<div class="task"><div class="task-icon">🔎</div><div class="task-info"><b>Riset Produk Affiliate</b><small>Jadwal otomatis ChatGPT</small></div><span class="status">Aktif</span></div>
+<div class="task"><div class="task-icon">✍️</div><div class="task-info"><b>Konten Affiliate</b><small>Jadwal otomatis ChatGPT</small></div><span class="status">Aktif</span></div>
+<div class="task"><div class="task-icon">📊</div><div class="task-info"><b>Analis Pemasaran</b><small>Jadwal otomatis ChatGPT</small></div><span class="status">Aktif</span></div>
+</div></section>
+<section><div class="section-title"><h3>Menu bisnis</h3><span class="muted" style="font-size:11px">Pilih untuk mencatat</span></div>
+<div class="grid menu">
+<button onclick="show('products')"><span>📦</span><b>Produk Affiliate</b></button>
+<button onclick="show('content')"><span>🎬</span><b>Konten & Video</b></button>
+<button onclick="show('sales')"><span>📈</span><b>Penjualan & Komisi</b></button>
+<button onclick="show('notes')"><span>📝</span><b>Catatan Tim</b></button>
+<button onclick="show('plan')"><span>🧭</span><b>Rencana Bisnis</b></button>
+<button onclick="show('about')"><span>⚙️</span><b>Tentang Dashboard</b></button>
+</div></section>
+<p class="note">Catatan: ini prototipe pribadi. Angka di dashboard belum mengambil data langsung dari Shopee, TikTok, atau tugas ChatGPT. Isi manual dulu; integrasi otomatis bisa dibuat setelah jalur akses resminya tersedia.</p>
+</div>
+<div id="products" class="panel"><button class="back" onclick="show('home')">← Kembali</button><h2>Produk Affiliate</h2><p class="sub">Catat produk yang sedang diuji.</p><div class="card"><label>Nama produk<input id="pname" placeholder="Contoh: kemeja pria basic"></label><label>Link produk<input id="plink" placeholder="Tempel link Shopee"></label><button class="primary" onclick="add('products')">Simpan produk</button><div id="productsList"></div></div></div>
+<div id="content" class="panel"><button class="back" onclick="show('home')">← Kembali</button><h2>Konten & Video</h2><p class="sub">Catat ide, status produksi, dan tautan video.</p><div class="card"><label>Judul / ide konten<input id="cname" placeholder="Contoh: 3 outfit kuliah pria"></label><label>Status<input id="cstatus" placeholder="Ide / dibuat / siap upload / sudah upload"></label><button class="primary" onclick="add('content')">Simpan konten</button><div id="contentList"></div></div></div>
+<div id="sales" class="panel"><button class="back" onclick="show('home')">← Kembali</button><h2>Penjualan & Komisi</h2><p class="sub">Masukkan angka dari laporan resmi Shopee.</p><div class="card"><label>Komisi (Rp)<input id="amount" type="number" min="0" placeholder="Contoh: 12500"></label><label>Catatan<input id="snote" placeholder="Tanggal / produk / pesanan"></label><button class="primary" onclick="add('sales')">Simpan catatan</button><div id="salesList"></div></div></div>
+<div id="notes" class="panel"><button class="back" onclick="show('home')">← Kembali</button><h2>Catatan Tim</h2><p class="sub">Simpan hasil laporan atau pekerjaan yang perlu ditindaklanjuti.</p><div class="card"><textarea id="noteText" rows="4" placeholder="Tulis catatan di sini..."></textarea><button class="primary" onclick="add('notes')">Simpan catatan</button><div id="notesList"></div></div></div>
+<div id="plan" class="panel"><button class="back" onclick="show('home')">← Kembali</button><h2>Rencana Bisnis</h2><p class="sub">Pengembangan bertahap Catatan Jam.</p><div class="card"><div class="item">① Buktikan alur Shopee Affiliate</div><div class="item">② Bangun jasa video promosi AI</div><div class="item">③ Kembangkan produk digital</div><div class="item">④ Bangun channel video faceless</div><div class="item">⑤ Hubungkan otomatisasi dan laporan</div></div></div>
+<div id="about" class="panel"><button class="back" onclick="show('home')">← Kembali</button><h2>Tentang Dashboard</h2><p class="sub">Versi awal Catatan Jam AI Business Center.</p><div class="card"><p style="font-size:13px;line-height:1.6">Dashboard ini berjalan sebagai prototipe di browser. Data yang lo simpan ada di penyimpanan browser pada perangkat ini. Belum ada sinkronisasi cloud atau koneksi otomatis ke Shopee, TikTok, maupun ChatGPT Tasks.</p><p style="font-size:13px;line-height:1.6">Jangan masukkan password, OTP, PIN, atau data rekening ke dashboard ini.</p></div></div>
+<footer>CATATAN JAM • AI BUSINESS CENTER • VERSI 1.0</footer>
+</main>
+<script>
+const keys={products:'cj_products',content:'cj_content',sales:'cj_sales',notes:'cj_notes'};
+function read(k){try{return JSON.parse(localStorage.getItem(keys[k])||'[]')}catch(e){return []}}
+function write(k,v){localStorage.setItem(keys[k],JSON.stringify(v))}
+function show(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');render()}
+function add(k){let arr=read(k), item='';
+ if(k==='products'){let n=document.getElementById('pname').value.trim(),l=document.getElementById('plink').value.trim();if(!n)return alert('Isi nama produk dulu.');item={name:n,detail:l};document.getElementById('pname').value='';document.getElementById('plink').value=''}
+ if(k==='content'){let n=document.getElementById('cname').value.trim(),s=document.getElementById('cstatus').value.trim();if(!n)return alert('Isi judul konten dulu.');item={name:n,detail:s};document.getElementById('cname').value='';document.getElementById('cstatus').value=''}
+ if(k==='sales'){let a=Number(document.getElementById('amount').value),s=document.getElementById('snote').value.trim();if(!a||a<0)return alert('Isi jumlah komisi dulu.');item={amount:a,detail:s};document.getElementById('amount').value='';document.getElementById('snote').value=''}
+ if(k==='notes'){let n=document.getElementById('noteText').value.trim();if(!n)return alert('Isi catatan dulu.');item={name:n};document.getElementById('noteText').value=''}
+ arr.unshift(item);write(k,arr);render()
+}
+function render(){
+ for(let k of Object.keys(keys)){let el=document.getElementById(k+'List');if(el){let a=read(k);el.innerHTML=a.map(x=>'<div class="item"><b>'+esc(x.name||('Rp'+Number(x.amount||0).toLocaleString('id-ID')) )+'</b><br><span class="muted">'+esc(x.detail||'')+'</span></div>').join('')||'<p class="muted" style="font-size:12px">Belum ada catatan.</p>'}}
+ document.getElementById('productCount').textContent=read('products').length;
+ document.getElementById('videoCount').textContent=read('content').length;
+ let total=read('sales').reduce((s,x)=>s+Number(x.amount||0),0);
+ document.getElementById('commissionView').textContent='Rp'+total.toLocaleString('id-ID');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body></html>
